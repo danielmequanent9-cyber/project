@@ -299,7 +299,7 @@ function CalendarPopover({ t, close }) {
   )
 }
 
-function Dashboard({ members, activities, t, language }) {
+function Dashboard({ members, t, language }) {
   const navigate = useNavigate()
   const categoryStats = [
     { key: 'orthodox', icon: Church, color: 'purple' },
@@ -307,7 +307,6 @@ function Dashboard({ members, activities, t, language }) {
     { key: 'catholic', icon: Church, color: 'blue' },
     { key: 'protestant', icon: HandHeart, color: 'orange' },
   ]
-  const recent = [...members].slice(-5).reverse()
   return (
     <div className="page">
       <div className="dashboard-hero">
@@ -326,26 +325,6 @@ function Dashboard({ members, activities, t, language }) {
             <ChevronRight size={17} />
           </button>
         ))}
-      </div>
-      <div className="dashboard-grid">
-        <section className="panel">
-          <div className="panel-heading"><div><span>{t('RECENT REGISTRATIONS', 'የቅርብ ጊዜ ምዝገባዎች')}</span><h2>{t('Latest Members', 'አዳዲስ አባላት')}</h2></div><button onClick={() => navigate('/orthodox/mahibere-kidusan')}><Eye size={15} /> {t('View all', 'ሁሉንም እይ')}</button></div>
-          {recent.length ? (
-            <div className="recent-list">
-              {recent.map(member => (
-                <div className="recent-row" key={member.id}><div className="member-avatar">{member.fullName?.charAt(0)}</div><div><strong>{member.fullName}</strong><span>{member.religion === 'orthodox' ? member.affiliation : religionNames[member.religion]}</span></div><small>{member.registrationDate}</small></div>
-              ))}
-            </div>
-          ) : <div className="empty-state"><Users size={28} /><p>{t('No members registered yet', 'እስካሁን አባል አልተመዘገበም')}</p></div>}
-        </section>
-        <section className="panel activity-panel">
-          <div className="panel-heading"><div><span>{t('ACTIVITY', 'እንቅስቃሴ')}</span><h2>{t('Recent Updates', 'የቅርብ ጊዜ ዝመናዎች')}</h2></div></div>
-          <div className="activity-list">
-            {activities.slice(0, 6).map(item => (
-              <div className="activity-item" key={item.id}><div className={`activity-dot ${item.type}`} /><div><strong>{item.text}</strong><span>{item.time}</span></div></div>
-            ))}
-          </div>
-        </section>
       </div>
     </div>
   )
